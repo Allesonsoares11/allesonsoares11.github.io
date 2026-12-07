@@ -7,201 +7,244 @@
 <meta name="description" content="Alleson Soares, desenvolvedor full stack e tech lead. Projetos de cobrança, CRM, vendas e financeiro em produção.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --texto: #1d1d1f;
-    --cinza: #5f6368;
-    --linha: #e3e3e3;
-    --link: #1a56b8;
+    --marinho: #13213C;
+    --marinho-2: #1C2E50;
+    --fundo: #F3F5F9;
+    --superficie: #FFFFFF;
+    --texto: #18202B;
+    --cinza: #5B6573;
+    --borda: #DFE4EC;
+    --azul: #2F5BEA;
+    --azul-claro: #E8EEFD;
+    --azul-hero: #9DB6FF;
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
     margin: 0;
-    background: #fff;
+    background: var(--fundo);
     color: var(--texto);
     font: 400 1rem/1.65 "IBM Plex Sans", system-ui, sans-serif;
   }
-  main { max-width: 44rem; margin: 0 auto; padding: 4rem 1.5rem 5rem; }
-  a { color: var(--link); }
-  a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  a { color: var(--azul); }
+  :focus-visible { outline: 2px solid var(--azul); outline-offset: 3px; border-radius: 4px; }
+  .conteudo { max-width: 64rem; margin: 0 auto; padding: 0 1.5rem; }
 
-  header { text-align: center; margin-bottom: 3.5rem; }
-  h1 { font-size: 2rem; font-weight: 600; letter-spacing: -0.01em; margin: 0; }
-  .cargo { font-size: 1.125rem; margin: 0.25rem 0 0; }
-  .local { color: var(--cinza); margin: 0.25rem 0 1rem; }
-  .links { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem 1.5rem; padding: 0; margin: 0; list-style: none; }
+  /* Abertura */
+  .abertura { background: var(--marinho); color: #fff; }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 0; }
+  nav .marca { font-weight: 600; color: #fff; text-decoration: none; }
+  nav ul { display: flex; gap: 1.75rem; list-style: none; margin: 0; padding: 0; }
+  nav ul a { color: #C9D3E6; text-decoration: none; font-size: 0.9375rem; }
+  nav ul a:hover { color: #fff; }
+  .hero { padding: 4.5rem 0 5rem; max-width: 42rem; }
+  .hero .cargo { color: var(--azul-hero); font-weight: 500; margin: 0 0 0.75rem; }
+  .hero h1 { font-size: clamp(2.4rem, 5vw, 3.4rem); line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; margin: 0 0 1.25rem; }
+  .hero p.resumo { color: #C9D3E6; font-size: 1.125rem; margin: 0 0 2rem; max-width: 36rem; }
+  .botoes { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .botao { display: inline-block; padding: 0.7rem 1.3rem; border-radius: 8px; font-weight: 600; text-decoration: none; }
+  .botao.cheio { background: var(--azul); color: #fff; }
+  .botao.cheio:hover { background: #244BD0; }
+  .botao.contorno { border: 1px solid #45577A; color: #fff; }
+  .botao.contorno:hover { background: var(--marinho-2); }
+  .fatos { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin: 3rem 0 0; padding: 1.5rem 0 0; border-top: 1px solid #2B3D60; list-style: none; color: #C9D3E6; font-size: 0.9375rem; }
+  .fatos strong { color: #fff; font-weight: 600; }
 
-  h2 { font-size: 1.25rem; font-weight: 600; margin: 3rem 0 1rem; }
-  p { margin: 0 0 1rem; }
+  /* Seções */
+  section { padding: 4rem 0 0; }
+  h2 { font-size: 1.625rem; letter-spacing: -0.01em; margin: 0 0 0.5rem; }
+  .sub { color: var(--cinza); margin: 0 0 2rem; max-width: 40rem; }
 
-  .projeto { border-top: 1px solid var(--linha); padding: 1.5rem 0 0.5rem; }
-  .projeto-topo { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
-  .projeto h3 { font-size: 1.0625rem; font-weight: 600; margin: 0; }
-  .projeto .tipo { color: var(--cinza); font-size: 0.9375rem; }
-  .projeto dl { margin: 0.75rem 0 0.75rem; }
-  .projeto dt { font-weight: 600; display: inline; }
-  .projeto dt::after { content: ": "; }
-  .projeto dd { display: inline; margin: 0; }
-  .projeto dd::after { content: ""; display: block; margin-bottom: 0.5rem; }
-  .stack { color: var(--cinza); font-size: 0.9375rem; }
-  .projeto img { width: 100%; height: auto; border: 1px solid var(--linha); border-radius: 4px; margin: 0.5rem 0 1rem; }
+  .projeto { background: var(--superficie); border: 1px solid var(--borda); border-radius: 12px; padding: 1.75rem; }
+  .projeto h3 { font-size: 1.1875rem; margin: 0 0 0.25rem; line-height: 1.3; }
+  .projeto .tipo { color: var(--cinza); font-size: 0.875rem; margin: 0 0 1.25rem; }
+  .projeto p { margin: 0 0 0.75rem; }
+  .projeto b { font-weight: 600; }
+  .impacto { background: var(--azul-claro); border-radius: 8px; padding: 0.85rem 1rem; margin: 1rem 0; }
+  .impacto b { color: var(--azul); }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 1.25rem 0 0; }
+  .tags li { font-size: 0.8125rem; padding: 0.2rem 0.65rem; border-radius: 999px; border: 1px solid var(--borda); color: var(--cinza); }
 
-  .experiencia { padding: 0; list-style: none; margin: 0; }
-  .experiencia li { margin-bottom: 1.25rem; }
-  .experiencia strong { font-weight: 600; }
-  .experiencia span { color: var(--cinza); }
+  .destaque { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2.5rem; padding: 2.25rem; margin-bottom: 1.25rem; }
+  .destaque .numero { font-size: 2.5rem; font-weight: 700; color: var(--azul); line-height: 1.1; margin: 0; letter-spacing: -0.02em; }
+  .destaque .numero-legenda { color: var(--cinza); margin: 0.25rem 0 1.5rem; }
+  .grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-bottom: 1.25rem; }
+  .grade .projeto { display: flex; flex-direction: column; }
+  .grade .tags { margin-top: auto; padding-top: 1rem; }
 
-  .icones { text-align: center; margin: 1rem 0; }
+  .aberto { display: grid; grid-template-columns: 1fr 1.25fr; gap: 2.5rem; align-items: center; padding: 2.25rem; }
+  .aberto img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--borda); display: block; }
+  .selo { display: inline-block; font-size: 0.8125rem; font-weight: 600; color: #146C43; background: #E3F4EA; padding: 0.15rem 0.6rem; border-radius: 999px; margin-bottom: 0.75rem; }
+
+  /* Experiência e tecnologias */
+  .duas { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .linha-tempo { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--borda); }
+  .linha-tempo li { position: relative; padding: 0 0 1.5rem 1.25rem; }
+  .linha-tempo li::before { content: ""; position: absolute; left: -7px; top: 0.45rem; width: 12px; height: 12px; border-radius: 50%; background: var(--fundo); border: 2px solid var(--azul); }
+  .linha-tempo li:first-child::before { background: var(--azul); }
+  .linha-tempo strong { display: block; font-weight: 600; }
+  .linha-tempo span { color: var(--cinza); font-size: 0.9375rem; }
   .icones img { max-width: 100%; height: auto; }
+  .icones p { color: var(--cinza); margin: 1rem 0 0; }
 
-  footer { border-top: 1px solid var(--linha); margin-top: 3rem; padding-top: 1.5rem; color: var(--cinza); text-align: center; }
+  /* Contato */
+  .contato { margin: 4rem 0 0; background: var(--marinho); color: #fff; }
+  .contato .conteudo { padding-top: 3.5rem; padding-bottom: 3.5rem; display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; }
+  .contato h2 { margin: 0 0 0.25rem; }
+  .contato p { margin: 0; color: #C9D3E6; }
+  footer { text-align: center; color: var(--cinza); font-size: 0.875rem; padding: 1.5rem; }
 
-  @media (max-width: 560px) {
-    main { padding-top: 2.5rem; }
-    h1 { font-size: 1.75rem; }
+  @media (max-width: 880px) {
+    .destaque, .aberto, .duas { grid-template-columns: 1fr; gap: 1.5rem; }
+    .grade { grid-template-columns: 1fr; }
+    nav ul { display: none; }
+    .hero { padding: 2.5rem 0 3.5rem; }
+    .destaque, .aberto { padding: 1.5rem; }
   }
 </style>
 </head>
 <body>
-<main>
 
-<header>
-  <h1>Alleson Soares</h1>
-  <p class="cargo">Desenvolvedor Full Stack | Tech Lead</p>
-  <p class="local">Fortaleza, CE. Disponível para trabalho remoto.</p>
-  <ul class="links">
-    <li><a href="https://www.linkedin.com/in/alleson-soares">LinkedIn</a></li>
-    <li><a href="mailto:allesonsoares11@gmail.com">allesonsoares11@gmail.com</a></li>
-    <li><a href="https://github.com/Allesonsoares11">GitHub</a></li>
-  </ul>
+<header class="abertura">
+  <div class="conteudo">
+    <nav aria-label="Principal">
+      <a class="marca" href="#">Alleson Soares</a>
+      <ul>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#experiencia">Experiência</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+    <div class="hero">
+      <p class="cargo">Desenvolvedor Full Stack | Tech Lead</p>
+      <h1>Sistemas que resolvem problemas reais de empresas.</h1>
+      <p class="resumo">
+        Há 5 anos entendo processos, desenho soluções e coloco em produção. Fui Head de Tecnologia
+        e hoje desenvolvo sistemas sob medida com TypeScript, Node.js, Next.js e PostgreSQL.
+      </p>
+      <div class="botoes">
+        <a class="botao cheio" href="#projetos">Ver projetos</a>
+        <a class="botao contorno" href="https://www.linkedin.com/in/alleson-soares">LinkedIn</a>
+        <a class="botao contorno" href="https://github.com/Allesonsoares11">GitHub</a>
+      </div>
+      <ul class="fatos">
+        <li><strong>Fortaleza, CE</strong> e remoto</li>
+        <li><strong>Time de 8 pessoas</strong> liderado</li>
+        <li><strong>+20 automações</strong> em produção</li>
+      </ul>
+    </div>
+  </div>
 </header>
 
-<section>
-  <h2>Sobre</h2>
-  <p>
-    Trabalho há 5 anos com tecnologia, sempre perto do negócio: entendo o processo, desenho a solução
-    e coloco em produção. Fui Head de Tecnologia numa empresa de proteção veicular, onde liderei um time
-    de 8 pessoas. Hoje desenvolvo sistemas sob medida para pequenas e médias empresas.
-  </p>
-  <p>
-    Trabalho principalmente com TypeScript, Node.js, Next.js e PostgreSQL, além de integrações com
-    WhatsApp e agentes de IA.
-  </p>
-</section>
+<main class="conteudo">
 
-<section>
+<section id="projetos">
   <h2>Projetos</h2>
-  <p>Os quatro primeiros são de clientes e empregadores, por isso o código é privado e os nomes foram omitidos.</p>
+  <p class="sub">Os quatro primeiros são de clientes e empregadores, por isso o código é privado e os nomes foram omitidos.</p>
 
-  <article class="projeto" id="cobranca">
-    <div class="projeto-topo">
+  <article class="projeto destaque" id="cobranca">
+    <div>
       <h3>Esteira de cobrança automatizada</h3>
-      <span class="tipo">Proteção veicular, 2023 a 2026</span>
+      <p class="tipo">Proteção veicular, 2023 a 2026</p>
+      <p class="numero">R$ 250 mil/mês</p>
+      <p class="numero-legenda">cobrados pela esteira, com 40% menos inadimplência</p>
+      <ul class="tags">
+        <li>NestJS</li><li>TypeScript</li><li>PostgreSQL</li><li>Prisma</li><li>Redis</li><li>BullMQ</li><li>React</li><li>Docker Swarm</li>
+      </ul>
     </div>
-    <dl>
-      <dt>Desafio</dt>
-      <dd>A cobrança de milhares de associados era feita à mão, boleto a boleto, em duas filiais.</dd>
-      <dt>Solução</dt>
-      <dd>Sistema com quatro rotinas automáticas (boas-vindas, cobrança, renovação anual e troca de boletos), integrado ao ERP da empresa e com avisos por WhatsApp, SMS e e-mail. As tarefas rodam em filas com nova tentativa automática, sem gerar boleto duplicado.</dd>
-      <dt>Impacto</dt>
-      <dd>Média de R$ 250 mil por mês cobrados pela esteira e 40% menos inadimplência.</dd>
-    </dl>
-    <p class="stack">NestJS, TypeScript, PostgreSQL, Prisma, Redis, BullMQ, React, Docker Swarm</p>
+    <div>
+      <p><b>Desafio:</b> a cobrança de milhares de associados era feita à mão, boleto a boleto, em duas filiais.</p>
+      <p><b>Solução:</b> sistema com quatro rotinas automáticas (boas-vindas, cobrança, renovação anual e troca de boletos), integrado ao ERP da empresa e com avisos por WhatsApp, SMS e e-mail.</p>
+      <p><b>Como funciona:</b> as tarefas rodam em filas com nova tentativa automática, sem gerar boleto duplicado, e um assistente de IA responde dúvidas consultando o próprio sistema.</p>
+    </div>
   </article>
 
-  <article class="projeto" id="crm">
-    <div class="projeto-topo">
-      <h3>CRM para associação de proteção veicular</h3>
-      <span class="tipo">Cliente, 2026</span>
-    </div>
-    <dl>
-      <dt>Desafio</dt>
-      <dd>Vendas, vistorias e contratos ficavam espalhados entre planilhas, WhatsApp e papel.</dd>
-      <dt>Solução</dt>
-      <dd>Um sistema único para a jornada lead, cotação, vistoria por vídeo, contrato com assinatura eletrônica e aprovação. Inclui portal do associado, painel de afiliados e cálculo de comissões.</dd>
-      <dt>Impacto</dt>
-      <dd>Todo o processo comercial num só lugar, com cerca de 980 testes automatizados garantindo as regras de negócio.</dd>
-    </dl>
-    <p class="stack">Next.js, React, TypeScript, PostgreSQL, Prisma, Docker</p>
-  </article>
+  <div class="grade">
+    <article class="projeto" id="crm">
+      <h3>CRM para proteção veicular</h3>
+      <p class="tipo">Cliente, 2026</p>
+      <p><b>Desafio:</b> vendas, vistorias e contratos espalhados entre planilhas, WhatsApp e papel.</p>
+      <p><b>Solução:</b> jornada completa de lead, cotação, vistoria por vídeo, contrato assinado e aprovação, com portal do associado.</p>
+      <div class="impacto"><b>Impacto:</b> todo o processo comercial num só lugar, com cerca de 980 testes automatizados.</div>
+      <ul class="tags"><li>Next.js</li><li>PostgreSQL</li><li>Prisma</li><li>Docker</li></ul>
+    </article>
 
-  <article class="projeto" id="whatsapp">
-    <div class="projeto-topo">
-      <h3>Painel de vendas pelo WhatsApp</h3>
-      <span class="tipo">Cliente, 2026</span>
-    </div>
-    <dl>
-      <dt>Desafio</dt>
-      <dd>Uma confecção vendia pelo WhatsApp sem controle de clientes, estoque ou pedidos.</dd>
-      <dt>Solução</dt>
-      <dd>Painel integrado ao WhatsApp com funil de vendas, estoque por tamanho e cor, catálogo online e campanhas. Novos contatos viram clientes no funil automaticamente.</dd>
-      <dt>Impacto</dt>
-      <dd>As atendentes continuaram no WhatsApp, e a dona passou a acompanhar vendas e financeiro num só painel.</dd>
-    </dl>
-    <p class="stack">Next.js, TypeScript, PostgreSQL, Prisma, Redis, WhatsApp Cloud API</p>
-  </article>
+    <article class="projeto" id="whatsapp">
+      <h3>Vendas pelo WhatsApp</h3>
+      <p class="tipo">Cliente, 2026</p>
+      <p><b>Desafio:</b> uma confecção vendia pelo WhatsApp sem controle de clientes, estoque ou pedidos.</p>
+      <p><b>Solução:</b> painel integrado ao WhatsApp com funil de vendas, estoque, catálogo online e campanhas.</p>
+      <div class="impacto"><b>Impacto:</b> novos contatos entram no funil sozinhos e a dona acompanha tudo num painel.</div>
+      <ul class="tags"><li>Next.js</li><li>PostgreSQL</li><li>Redis</li><li>WhatsApp API</li></ul>
+    </article>
 
-  <article class="projeto" id="financeiro">
-    <div class="projeto-topo">
-      <h3>Conciliação financeira de franquia</h3>
-      <span class="tipo">Cliente, 2026</span>
-    </div>
-    <dl>
-      <dt>Desafio</dt>
-      <dd>A franquia não conseguia conferir o que a franqueadora repassava contra o que caía no banco.</dd>
-      <dt>Solução</dt>
-      <dd>Leitura dos relatórios de repasse por OCR, importação do extrato bancário e conciliação automática, inclusive de um PIX que paga várias notas fiscais.</dd>
-      <dt>Impacto</dt>
-      <dd>Repasses conferidos sem planilha, com previsão de recebimentos e relatório mensal de resultado.</dd>
-    </dl>
-    <p class="stack">Node.js, Express, SQLite, Tesseract.js, Docker</p>
-  </article>
+    <article class="projeto" id="financeiro">
+      <h3>Conciliação financeira</h3>
+      <p class="tipo">Cliente, 2026</p>
+      <p><b>Desafio:</b> a franquia não conseguia conferir os repasses da franqueadora contra o extrato do banco.</p>
+      <p><b>Solução:</b> leitura dos relatórios por OCR, importação do extrato e conciliação automática.</p>
+      <div class="impacto"><b>Impacto:</b> repasses conferidos sem planilha, com previsão de recebimentos.</div>
+      <ul class="tags"><li>Node.js</li><li>Express</li><li>SQLite</li><li>OCR</li></ul>
+    </article>
+  </div>
 
-  <article class="projeto" id="estetica">
-    <div class="projeto-topo">
+  <article class="projeto aberto" id="estetica">
+    <div>
+      <span class="selo">Código aberto</span>
       <h3>Gestão para clínicas de estética</h3>
-      <span class="tipo">Código aberto</span>
+      <p class="tipo">Projeto próprio, 2026</p>
+      <p><b>Desafio:</b> donas de clínica sabem quanto faturam, mas não quanto lucram em cada atendimento.</p>
+      <p><b>Solução:</b> agenda, pacientes e financeiro que calcula o lucro de cada atendimento, descontando insumos, comissão, taxas e imposto.</p>
+      <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li><li>Vitest</li></ul>
+      <p style="margin-top:1.25rem"><a class="botao cheio" href="https://github.com/Allesonsoares11/estetica">Ver código no GitHub</a></p>
     </div>
-    <dl>
-      <dt>Desafio</dt>
-      <dd>Donas de clínica sabem quanto faturam, mas não quanto lucram em cada atendimento.</dd>
-      <dt>Solução</dt>
-      <dd>Agenda, pacientes, procedimentos e financeiro que calcula o lucro de cada atendimento descontando insumos, comissão, taxas e imposto. Cada perfil vê só o que precisa.</dd>
-      <dt>Impacto</dt>
-      <dd>Projeto aberto, com testes automatizados e integração contínua.</dd>
-    </dl>
     <img src="img/estetica-financeiro.png" width="1440" height="900" loading="lazy"
          alt="Tela do financeiro do sistema, com lucro do mês e dinheiro em caixa">
-    <p class="stack">Next.js, TypeScript, PostgreSQL, Tailwind, Vitest</p>
-    <p><a href="https://github.com/Allesonsoares11/estetica">Ver código no GitHub</a></p>
   </article>
 </section>
 
-<section>
-  <h2>Experiência</h2>
-  <ul class="experiencia">
-    <li><strong>Desenvolvedor de sistemas sob medida</strong><br><span>2026 até hoje</span></li>
-    <li><strong>Head de Tecnologia</strong>, empresa de proteção veicular<br><span>2023 a 2026</span></li>
-    <li><strong>Analista de Automações e Integrações</strong>, empresa de proteção veicular<br><span>2021 a 2023</span></li>
-  </ul>
-  <h2>Formação</h2>
-  <p>Gestão da Tecnologia da Informação, Unifor. Em curso, conclusão em 2028.</p>
-</section>
-
-<section>
-  <h2>Tecnologias</h2>
-  <div class="icones">
-    <img src="https://skillicons.dev/icons?i=ts,nodejs,nextjs,react,nestjs,python&theme=light" alt="TypeScript, Node.js, Next.js, React, NestJS, Python" width="336" height="48">
-    <br><br>
-    <img src="https://skillicons.dev/icons?i=postgres,prisma,redis,docker,githubactions,linux&theme=light" alt="PostgreSQL, Prisma, Redis, Docker, GitHub Actions, Linux" width="336" height="48">
+<section id="experiencia">
+  <div class="duas">
+    <div>
+      <h2>Experiência</h2>
+      <p class="sub">E formação.</p>
+      <ol class="linha-tempo">
+        <li><strong>Desenvolvedor de sistemas sob medida</strong><span>2026 até hoje</span></li>
+        <li><strong>Head de Tecnologia</strong><span>Empresa de proteção veicular, 2023 a 2026</span></li>
+        <li><strong>Analista de Automações e Integrações</strong><span>Empresa de proteção veicular, 2021 a 2023</span></li>
+        <li><strong>Gestão da Tecnologia da Informação</strong><span>Unifor, em curso até 2028</span></li>
+      </ol>
+    </div>
+    <div class="icones">
+      <h2>Tecnologias</h2>
+      <p class="sub">O que uso no dia a dia.</p>
+      <img src="https://skillicons.dev/icons?i=ts,nodejs,nextjs,react,nestjs,python&theme=light" alt="TypeScript, Node.js, Next.js, React, NestJS, Python" width="336" height="48">
+      <br><br>
+      <img src="https://skillicons.dev/icons?i=postgres,prisma,redis,docker,githubactions,linux&theme=light" alt="PostgreSQL, Prisma, Redis, Docker, GitHub Actions, Linux" width="336" height="48">
+      <p>Também: WhatsApp Cloud API, Chatwoot, n8n, agentes de IA, Metabase e Power BI.</p>
+    </div>
   </div>
 </section>
 
-<footer>
-  <p>Vamos conversar? <a href="mailto:allesonsoares11@gmail.com">allesonsoares11@gmail.com</a></p>
-</footer>
-
 </main>
+
+<section class="contato" id="contato">
+  <div class="conteudo">
+    <div>
+      <h2>Vamos conversar?</h2>
+      <p>Aberto a vagas de desenvolvimento full stack e liderança técnica.</p>
+    </div>
+    <div class="botoes">
+      <a class="botao cheio" href="mailto:allesonsoares11@gmail.com">allesonsoares11@gmail.com</a>
+      <a class="botao contorno" href="https://www.linkedin.com/in/alleson-soares">LinkedIn</a>
+    </div>
+  </div>
+</section>
+<footer>Alleson Soares, 2026</footer>
+
 </body>
 </html>
