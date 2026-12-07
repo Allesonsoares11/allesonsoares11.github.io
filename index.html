@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>João Alleson | Sistemas, automação e integrações</title>
+<meta name="description" content="Portfólio de João Alleson: sistemas em produção de cobrança, CRM, vendas pelo WhatsApp, financeiro e gestão de clínicas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fundo: #EEF1EC;
+    --papel: #F8FAF7;
+    --tinta: #1B2421;
+    --suave: #56635E;
+    --linha: #C5D0C8;
+    --verde: #0F6B5C;
+    --ocre: #E2AE3E;
+    --medida: 46rem;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--fundo);
+    color: var(--tinta);
+    font: 400 1.0625rem/1.6 "Schibsted Grotesk", system-ui, sans-serif;
+  }
+  a { color: var(--verde); text-underline-offset: 0.18em; }
+  a:hover { color: var(--tinta); }
+  :focus-visible { outline: 3px solid var(--ocre); outline-offset: 3px; border-radius: 2px; }
+  .pagina { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* Topo */
+  header.topo { padding: 4.5rem 0 3.5rem; }
+  .nome { font-size: 1.0625rem; font-weight: 600; margin: 0 0 2.5rem; }
+  h1 {
+    font-size: clamp(2.3rem, 5.4vw, 4.1rem);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+    max-width: 17ch;
+    margin: 0 0 1.75rem;
+  }
+  .abertura { max-width: var(--medida); color: var(--suave); font-size: 1.1875rem; margin: 0 0 2rem; }
+  .contatos { display: flex; flex-wrap: wrap; gap: 0.75rem; padding: 0; margin: 0; list-style: none; }
+  .contatos a {
+    display: inline-block; padding: 0.6rem 1.1rem; border-radius: 999px;
+    border: 1.5px solid var(--tinta); color: var(--tinta); text-decoration: none; font-weight: 600;
+  }
+  .contatos a.principal { background: var(--tinta); color: var(--papel); }
+  .contatos a:hover { background: var(--verde); border-color: var(--verde); color: var(--papel); }
+
+  /* Projetos */
+  h2 { font-size: 1.75rem; letter-spacing: -0.02em; margin: 0 0 0.5rem; }
+  .secao { padding: 3rem 0; border-top: 1.5px solid var(--tinta); }
+  .secao > p.intro { color: var(--suave); max-width: var(--medida); margin: 0 0 2.5rem; }
+
+  article.caso {
+    background: var(--papel);
+    border-radius: 14px;
+    padding: clamp(1.5rem, 3.5vw, 2.75rem);
+    margin-bottom: 1.75rem;
+  }
+  .caso h3 { font-size: clamp(1.45rem, 2.6vw, 1.9rem); letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 0.4rem; }
+  .contexto { color: var(--suave); margin: 0 0 1.75rem; max-width: var(--medida); }
+
+  /* A esteira: o fluxo real que cada sistema automatiza */
+  ol.fluxo {
+    list-style: none; margin: 0 0 2rem; padding: 0;
+    display: flex; flex-wrap: wrap; gap: 0.5rem 0;
+    counter-reset: etapa;
+  }
+  ol.fluxo li {
+    position: relative; display: flex; align-items: center;
+    font-weight: 600; font-size: 0.9375rem;
+  }
+  ol.fluxo li span {
+    padding: 0.45rem 0.9rem; border-radius: 999px;
+    background: var(--fundo); border: 1.5px solid var(--linha);
+  }
+  ol.fluxo li:last-child span { background: var(--verde); border-color: var(--verde); color: var(--papel); }
+  ol.fluxo li + li::before {
+    content: ""; width: 1.6rem; height: 1.5px; background: var(--tinta);
+    margin: 0 0.15rem;
+  }
+  .caso.ativo ol.fluxo li span { animation: acende 0.5s ease both; animation-delay: calc(var(--i) * 140ms); }
+  @keyframes acende { from { background: var(--ocre); border-color: var(--ocre); } }
+
+  .colunas { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2.5rem; }
+  .colunas h4 { font-size: 1rem; margin: 0 0 0.6rem; }
+  .colunas p { margin: 0 0 1rem; }
+  ul.destaques { margin: 0; padding-left: 1.1rem; }
+  ul.destaques li { margin-bottom: 0.55rem; }
+  ul.destaques li::marker { color: var(--verde); }
+
+  .resultado {
+    border-left: 4px solid var(--ocre); padding: 0.2rem 0 0.2rem 1rem; margin: 0 0 1.25rem;
+    font-size: 1.125rem; font-weight: 600;
+  }
+  ul.stack { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  ul.stack li { font-size: 0.8125rem; padding: 0.2rem 0.6rem; border-radius: 6px; background: var(--fundo); color: var(--suave); }
+  .rodape-caso { margin: 1.5rem 0 0; font-size: 0.9375rem; color: var(--suave); }
+  .rodape-caso a { font-weight: 600; }
+
+  figure.tela { margin: 0 0 2rem; }
+  figure.tela img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1.5px solid var(--linha); }
+  figure.tela figcaption { font-size: 0.875rem; color: var(--suave); margin-top: 0.5rem; }
+
+  /* Experiência */
+  .experiencia { display: grid; grid-template-columns: 12rem 1fr; gap: 1.25rem 2rem; max-width: 56rem; }
+  .experiencia dt { font-weight: 600; color: var(--suave); }
+  .experiencia dd { margin: 0; }
+  .experiencia dd strong { display: block; }
+  .competencias { columns: 2; column-gap: 2.5rem; max-width: 56rem; padding: 0; list-style: none; margin: 2.5rem 0 0; }
+  .competencias li { break-inside: avoid; margin-bottom: 1rem; }
+  .competencias strong { display: block; }
+
+  footer { padding: 3rem 0 4rem; border-top: 1.5px solid var(--tinta); }
+  footer p { max-width: var(--medida); }
+
+  @media (max-width: 760px) {
+    header.topo { padding-top: 2.5rem; }
+    .colunas, .experiencia { grid-template-columns: 1fr; gap: 1rem; }
+    .experiencia dt { margin-top: 0.75rem; }
+    .competencias { columns: 1; }
+    ol.fluxo li + li::before { width: 0.9rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .caso.ativo ol.fluxo li span { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div class="pagina">
+
+<header class="topo">
+  <p class="nome">João Alleson</p>
+  <h1>Transformo processos manuais em sistemas que rodam sozinhos.</h1>
+  <p class="abertura">
+    Desenvolvedor full-stack e líder técnico, com 5 anos colocando em produção sistemas de cobrança,
+    vendas, financeiro e atendimento para empresas reais. Trabalho do mapeamento do processo ao deploy:
+    banco de dados, integrações, agentes de IA e infraestrutura.
+  </p>
+  <ul class="contatos">
+    <li><a class="principal" href="mailto:allesonsoares11@gmail.com">Enviar e-mail</a></li>
+    <li><a href="https://www.linkedin.com/in/allesonsoares">LinkedIn</a></li>
+    <li><a href="https://github.com/Allesonsoares11">GitHub</a></li>
+  </ul>
+</header>
+
+<section class="secao" aria-labelledby="t-projetos">
+  <h2 id="t-projetos">Projetos em produção</h2>
+  <p class="intro">
+    Os quatro primeiros foram feitos para clientes e empregadores, então o código é privado e os nomes
+    foram omitidos. Cada um mostra o fluxo que o sistema automatiza e as decisões técnicas que fizeram
+    diferença. O último é aberto: o código está no GitHub.
+  </p>
+
+  <article class="caso" id="cobranca">
+    <h3>Esteira de cobrança automatizada</h3>
+    <p class="contexto">Empresa de proteção veicular com milhares de associados e duas filiais. A cobrança era feita à mão, boleto a boleto.</p>
+    <ol class="fluxo" aria-label="Etapas da esteira">
+      <li style="--i:0"><span>Coleta no ERP</span></li>
+      <li style="--i:1"><span>Boleto gerado</span></li>
+      <li style="--i:2"><span>Aviso por WhatsApp, SMS ou e-mail</span></li>
+      <li style="--i:3"><span>Régua de cobrança</span></li>
+      <li style="--i:4"><span>Pagamento conferido</span></li>
+    </ol>
+    <div class="colunas">
+      <div>
+        <p class="resultado">Média de R$ 250 mil por mês cobrados pela esteira e 40% menos inadimplência.</p>
+        <p>
+          Liderei um time de 8 pessoas e construí o sistema que hoje cuida de quatro jornadas: boas-vindas
+          de novos clientes, cobrança por ciclo de vencimento, renovação anual com rateio pela FIPE e troca
+          de boletos. Cada jornada tem seu quadro, suas etapas e suas rotinas automáticas.
+        </p>
+      </div>
+      <div>
+        <h4>Decisões técnicas</h4>
+        <ul class="destaques">
+          <li>14 filas com retentativa, backoff e idempotência: um boleto nunca é gerado duas vezes, mesmo com timeout do ERP.</li>
+          <li>Um vigia que, de manhã, reenfileira as coletas que falharam e recupera quedas do ERP sem ninguém intervir.</li>
+          <li>Assistente de IA que consulta o banco por ferramentas, com 7 provedores de modelo intercambiáveis e controle de custo.</li>
+          <li>Deploy em Docker Swarm com atualização gradual e rollback automático, monitorado com Prometheus e Grafana.</li>
+        </ul>
+      </div>
+    </div>
+    <ul class="stack" aria-label="Tecnologias">
+      <li>NestJS</li><li>TypeScript</li><li>PostgreSQL</li><li>Prisma</li><li>BullMQ</li><li>Redis</li>
+      <li>React</li><li>WhatsApp Cloud API</li><li>Docker Swarm</li><li>Traefik</li><li>Grafana</li>
+    </ul>
+  </article>
+
+  <article class="caso" id="crm">
+    <h3>CRM de ponta a ponta para associação de proteção veicular</h3>
+    <p class="contexto">Da primeira conversa com o lead até o contrato assinado e o boleto pago, num único sistema com portal do associado e painel de afiliados.</p>
+    <ol class="fluxo" aria-label="Jornada do cliente">
+      <li style="--i:0"><span>Lead</span></li>
+      <li style="--i:1"><span>Cotação</span></li>
+      <li style="--i:2"><span>Vistoria por vídeo</span></li>
+      <li style="--i:3"><span>Contrato assinado</span></li>
+      <li style="--i:4"><span>Aprovação</span></li>
+    </ol>
+    <div class="colunas">
+      <div>
+        <p class="resultado">570 commits, cerca de 980 testes automatizados e 5 aplicações servidas por um único deploy.</p>
+        <p>
+          Equipe interna, cliente final, afiliados, venda online e site institucional rodam no mesmo app,
+          separados pelo domínio. Permissões por papel e por escopo (global, unidade ou próprio) são
+          sempre conferidas no servidor.
+        </p>
+      </div>
+      <div>
+        <h4>Decisões técnicas</h4>
+        <ul class="destaques">
+          <li>Cotações e contratos guardam uma cópia congelada de plano, FIPE e valores: o que foi assinado nunca é recalculado.</li>
+          <li>Leitura do documento do veículo por OCR local, sem API paga, e validação da linha digitável do boleto.</li>
+          <li>Duas réplicas atrás do Caddy, com cache sincronizado entre elas pelo próprio Postgres. Testado com carga de 500 usuários simultâneos.</li>
+          <li>Motor de comissões em cadeia (consultor, gestor, afiliado e rede) escrito como função pura e coberto por testes.</li>
+        </ul>
+      </div>
+    </div>
+    <ul class="stack" aria-label="Tecnologias">
+      <li>Next.js 16</li><li>React 19</li><li>TypeScript</li><li>PostgreSQL 17</li><li>Prisma</li><li>Auth.js</li>
+      <li>pg-boss</li><li>Playwright (PDF)</li><li>Tesseract</li><li>MinIO</li><li>OpenTelemetry</li><li>Docker</li>
+    </ul>
+  </article>
+
+  <article class="caso" id="whatsapp">
+    <h3>Vendas pelo WhatsApp para uma confecção</h3>
+    <p class="contexto">A loja vende pelo WhatsApp. As atendentes continuaram usando o chat de sempre, e o painel passou a cuidar de funil, estoque, campanhas e financeiro.</p>
+    <ol class="fluxo" aria-label="Funil de vendas">
+      <li style="--i:0"><span>Novo contato</span></li>
+      <li style="--i:1"><span>Em conversa</span></li>
+      <li style="--i:2"><span>Orçamento</span></li>
+      <li style="--i:3"><span>Comprou</span></li>
+      <li style="--i:4"><span>Pós-venda</span></li>
+    </ol>
+    <div class="colunas">
+      <div>
+        <p class="resultado">Número desconhecido vira lead sozinho, e o lead avança no funil quando a atendente responde.</p>
+        <p>
+          O catálogo público gera um pedido numerado que chega pelo WhatsApp e se liga à cliente
+          automaticamente. Vendas baixam o estoque por tamanho e cor e geram as parcelas a receber.
+        </p>
+      </div>
+      <div>
+        <h4>Decisões técnicas</h4>
+        <ul class="destaques">
+          <li>O mesmo número funciona no app do celular e na API oficial ao mesmo tempo, sem mensagens duplicadas.</li>
+          <li>Webhooks assinados e idempotentes, com proteção contra eco na sincronização de etiquetas.</li>
+          <li>Campanhas em fila com limite por minuto, que conferem opt-in e a janela de 24 horas na hora de cada envio.</li>
+          <li>A imagem só é publicada depois que um teste de fumaça com Playwright passa contra ela.</li>
+        </ul>
+      </div>
+    </div>
+    <ul class="stack" aria-label="Tecnologias">
+      <li>Next.js 16</li><li>TypeScript</li><li>PostgreSQL</li><li>Prisma</li><li>Redis</li><li>BullMQ</li>
+      <li>Chatwoot</li><li>WhatsApp Cloud API</li><li>Playwright</li><li>Sentry</li><li>Docker</li>
+    </ul>
+  </article>
+
+  <article class="caso" id="financeiro">
+    <h3>Conciliação financeira para franquia de serviços</h3>
+    <p class="contexto">A franqueada não sabia o que a franqueadora tinha repassado, o que já tinha caído na conta e o que estava atrasado.</p>
+    <ol class="fluxo" aria-label="Etapas da conciliação">
+      <li style="--i:0"><span>Print do repasse</span></li>
+      <li style="--i:1"><span>Extrato OFX ou PDF</span></li>
+      <li style="--i:2"><span>Conciliação</span></li>
+      <li style="--i:3"><span>Previsão</span></li>
+      <li style="--i:4"><span>DRE do mês</span></li>
+    </ol>
+    <div class="colunas">
+      <div>
+        <p class="resultado">Repasses, extrato e notas fiscais conferidos automaticamente, com previsão de caixa e inadimplência por cliente.</p>
+        <p>
+          O relatório de repasse chega como imagem e é lido por OCR. O extrato do banco é importado sem
+          duplicar lançamentos, e cada repasse é casado com o crédito correspondente.
+        </p>
+      </div>
+      <div>
+        <h4>Decisões técnicas</h4>
+        <ul class="destaques">
+          <li>Busca por combinações para descobrir quais notas fiscais um único PIX pagou, considerando a retenção de impostos.</li>
+          <li>Correções heurísticas para os erros típicos do OCR em valores e datas.</li>
+          <li>Um chat de perguntas em que a IA nunca calcula: ela só chama funções do sistema e não recebe dados pessoais.</li>
+        </ul>
+      </div>
+    </div>
+    <ul class="stack" aria-label="Tecnologias">
+      <li>Node.js</li><li>Express 5</li><li>SQLite</li><li>Tesseract.js</li><li>LLM com tool calling</li><li>Docker</li><li>GitHub Actions</li>
+    </ul>
+  </article>
+
+  <article class="caso" id="estetica">
+    <h3>Gestão para clínicas de estética, com o lucro real de cada atendimento</h3>
+    <p class="contexto">A dona da clínica sabe quanto faturou, mas não quanto sobrou depois de insumos, comissão, taxa da maquininha e imposto. O sistema responde isso sem planilha.</p>
+    <ol class="fluxo" aria-label="Ciclo do atendimento">
+      <li style="--i:0"><span>Agendado</span></li>
+      <li style="--i:1"><span>Confirmado</span></li>
+      <li style="--i:2"><span>Realizado</span></li>
+      <li style="--i:3"><span>Recebido</span></li>
+      <li style="--i:4"><span>Lucro calculado</span></li>
+    </ol>
+    <figure class="tela">
+      <img src="img/estetica-financeiro.png" width="1440" height="900" loading="lazy"
+           alt="Tela do financeiro do mês: lucro, dinheiro em caixa e para onde foi o faturamento">
+      <figcaption>Financeiro do mês, com dados de demonstração.</figcaption>
+    </figure>
+    <div class="colunas">
+      <div>
+        <p class="resultado">Código aberto, com 148 testes unitários, testes de banco e CI a cada push.</p>
+        <p>
+          Agenda, pacientes, procedimentos com ficha de insumos, lembretes pelo WhatsApp e financeiro.
+          Dona, recepção e profissional veem só o que cada uma precisa.
+        </p>
+      </div>
+      <div>
+        <h4>Decisões técnicas</h4>
+        <ul class="destaques">
+          <li>Isolamento entre clínicas e entre papéis feito pelo próprio Postgres, com Row Level Security.</li>
+          <li>Ao realizar o atendimento, o banco congela os custos do dia: reajustes futuros não mudam meses fechados.</li>
+          <li>Todo valor em centavos inteiros, com arredondamento idêntico ao do Postgres.</li>
+        </ul>
+      </div>
+    </div>
+    <ul class="stack" aria-label="Tecnologias">
+      <li>Next.js 16</li><li>TypeScript</li><li>PostgreSQL 17</li><li>Kysely</li><li>Tailwind v4</li><li>Vitest</li><li>pgTAP</li><li>Docker</li>
+    </ul>
+    <p class="rodape-caso"><a href="https://github.com/Allesonsoares11/estetica">Ver o código no GitHub</a></p>
+  </article>
+</section>
+
+<section class="secao" aria-labelledby="t-exp">
+  <h2 id="t-exp">Experiência</h2>
+  <dl class="experiencia">
+    <dt>2026 em diante</dt>
+    <dd>
+      <strong>Desenvolvimento de sistemas sob medida</strong>
+      CRMs, painéis de gestão e sistemas financeiros para pequenas e médias empresas.
+    </dd>
+    <dt>2023 a 2026</dt>
+    <dd>
+      <strong>Head de Tecnologia</strong>
+      Liderei a área de tecnologia (time de 8 pessoas) numa empresa de proteção veicular: automação,
+      integrações, dados e IA. Criei a esteira de cobrança e coordenei mais de 20 automações em produção.
+    </dd>
+    <dt>2021 a 2023</dt>
+    <dd>
+      <strong>Analista de Automações e Integrações</strong>
+      Primeiras automações com n8n, integrações por API e webhooks com WhatsApp, Chatwoot e CRM,
+      e dashboards de vendas e cobrança em SQL, Metabase e Power BI.
+    </dd>
+    <dt>Formação</dt>
+    <dd><strong>Gestão da Tecnologia da Informação, Unifor</strong> Em curso, conclusão em 2028.</dd>
+  </dl>
+  <ul class="competencias">
+    <li><strong>Desenvolvimento</strong> TypeScript, Node.js, Next.js, React, NestJS, Python</li>
+    <li><strong>Dados</strong> PostgreSQL, SQL, Prisma, Redis, Metabase, Power BI</li>
+    <li><strong>Integrações e IA</strong> APIs REST, webhooks, WhatsApp Cloud API, n8n, agentes com LLM</li>
+    <li><strong>Infraestrutura</strong> Docker, Swarm, Caddy, Traefik, GitHub Actions, Linux</li>
+  </ul>
+</section>
+
+<footer>
+  <h2>Vamos conversar?</h2>
+  <p>
+    Procuro vagas de desenvolvimento full-stack ou liderança técnica, presencial em Fortaleza ou remoto.
+    Escreva para <a href="mailto:allesonsoares11@gmail.com">allesonsoares11@gmail.com</a>
+    ou me chame no <a href="https://www.linkedin.com/in/allesonsoares">LinkedIn</a>.
+  </p>
+</footer>
+
+</div>
+<script>
+  // Acende as etapas do fluxo uma vez, quando o projeto aparece na tela.
+  const io = new IntersectionObserver((itens) => {
+    for (const i of itens) if (i.isIntersecting) { i.target.classList.add('ativo'); io.unobserve(i.target); }
+  }, { threshold: 0.4 });
+  document.querySelectorAll('.caso').forEach((c) => io.observe(c));
+</script>
+</body>
+</html>
